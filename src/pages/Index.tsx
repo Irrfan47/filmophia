@@ -17,7 +17,7 @@ const Index = () => {
         <MovieRow title="🔥 Trending This Week" movies={trending.data?.results} isLoading={trending.isLoading} />
         <MovieRow title="🎬 Popular Movies" movies={popular.data?.results} isLoading={popular.isLoading} />
         <MovieRow title="⭐ Top Rated" movies={topRated.data?.results} isLoading={topRated.isLoading} />
-        <MovieRow title="🎯 Upcoming" movies={upcoming.data?.results} isLoading={upcoming.isLoading} />
+        <MovieRow title="🎯 Upcoming" movies={upcoming.data?.results} isLoading={upcoming.isLoading} showDate />
       </div>
     </div>
   );

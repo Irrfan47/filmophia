@@ -9,9 +9,10 @@ interface MovieRowProps {
   title: string;
   movies?: Movie[];
   isLoading?: boolean;
+  showDate?: boolean;
 }
 
-export function MovieRow({ title, movies, isLoading }: MovieRowProps) {
+export function MovieRow({ title, movies, isLoading, showDate }: MovieRowProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const scroll = (direction: 'left' | 'right') => {
@@ -54,7 +55,7 @@ export function MovieRow({ title, movies, isLoading }: MovieRowProps) {
         {isLoading
           ? Array.from({ length: 8 }).map((_, i) => <MovieCardSkeleton key={i} />)
           : movies?.map((movie, i) => (
-              <MovieCard key={movie.id} movie={movie} index={i} />
+              <MovieCard key={movie.id} movie={movie} index={i} showDate={showDate} />
             ))
         }
       </div>
