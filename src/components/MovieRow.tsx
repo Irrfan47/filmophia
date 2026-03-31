@@ -55,7 +55,7 @@ export function MovieRow({ title, movies, isLoading, showDate }: MovieRowProps) 
         {isLoading
           ? Array.from({ length: 8 }).map((_, i) => <MovieCardSkeleton key={i} />)
           : movies?.map((movie, i) => (
-              <MovieCard key={movie.id} movie={movie} index={i} />
+              <MovieCard key={movie.id} movie={movie} index={i} showDate={showDate} />
             ))
         }
       </div>

@@ -31,6 +31,12 @@ export function MovieCard({ movie, index = 0, showDate }: MovieCardProps) {
             className="w-full aspect-[2/3] object-cover transition-transform duration-500 group-hover:scale-110"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          {showDate && movie.release_date && (
+            <div className="absolute top-2 left-2 flex items-center gap-1 px-2 py-1 rounded-md glass text-xs font-medium text-foreground z-10">
+              <Calendar className="w-3 h-3 text-primary" />
+              {format(parseISO(movie.release_date), 'MMM d, yyyy')}
+            </div>
+          )}
           <div className="absolute bottom-0 left-0 right-0 p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
             <p className="text-sm font-semibold truncate text-foreground">{movie.title}</p>
             <div className="flex items-center gap-1 mt-1">
