@@ -1,16 +1,26 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { Navbar } from '@/components/Navbar';
+import { HeroSlider } from '@/components/HeroSlider';
+import { MovieRow } from '@/components/MovieRow';
+import { useTrending, usePopular, useTopRated, useUpcoming } from '@/hooks/use-movies';
 
-// IMPORTANT: Fully REPLACE this with your own code
-const PlaceholderIndex = () => {
-  // PLACEHOLDER: Replace this entire return statement with the user's app.
-  // The inline background color is intentionally not part of the design system.
+const Index = () => {
+  const trending = useTrending();
+  const popular = usePopular();
+  const topRated = useTopRated();
+  const upcoming = useUpcoming();
+
   return (
-    <div className="flex min-h-screen items-center justify-center" style={{ backgroundColor: '#fcfbf8' }}>
-      <img data-lovable-blank-page-placeholder="REMOVE_THIS" src="/placeholder.svg" alt="Your app will live here!" />
+    <div className="min-h-screen bg-background">
+      <Navbar />
+      <HeroSlider movies={trending.data?.results} isLoading={trending.isLoading} />
+      <div className="relative z-10 -mt-16 pb-20">
+        <MovieRow title="🔥 Trending This Week" movies={trending.data?.results} isLoading={trending.isLoading} />
+        <MovieRow title="🎬 Popular Movies" movies={popular.data?.results} isLoading={popular.isLoading} />
+        <MovieRow title="⭐ Top Rated" movies={topRated.data?.results} isLoading={topRated.isLoading} />
+        <MovieRow title="🎯 Upcoming" movies={upcoming.data?.results} isLoading={upcoming.isLoading} />
+      </div>
     </div>
   );
 };
-
-const Index = PlaceholderIndex;
 
 export default Index;
