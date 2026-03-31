@@ -9,6 +9,7 @@ interface MovieRowProps {
   title: string;
   movies?: Movie[];
   isLoading?: boolean;
+  showDate?: boolean;
 }
 
 export function MovieRow({ title, movies, isLoading }: MovieRowProps) {
