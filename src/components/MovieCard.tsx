@@ -1,15 +1,17 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Star, Heart } from 'lucide-react';
+import { Star, Heart, Calendar } from 'lucide-react';
 import { posterUrl, type Movie } from '@/lib/tmdb';
 import { useFavorites } from '@/hooks/use-favorites';
+import { format, parseISO } from 'date-fns';
 
 interface MovieCardProps {
   movie: Movie;
   index?: number;
+  showDate?: boolean;
 }
 
-export function MovieCard({ movie, index = 0 }: MovieCardProps) {
+export function MovieCard({ movie, index = 0, showDate }: MovieCardProps) {
   const { isFavorite, toggleFavorite } = useFavorites();
   const fav = isFavorite(movie.id);
 
