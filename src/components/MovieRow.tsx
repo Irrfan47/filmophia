@@ -12,7 +12,7 @@ interface MovieRowProps {
   showDate?: boolean;
 }
 
-export function MovieRow({ title, movies, isLoading }: MovieRowProps) {
+export function MovieRow({ title, movies, isLoading, showDate }: MovieRowProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const scroll = (direction: 'left' | 'right') => {
