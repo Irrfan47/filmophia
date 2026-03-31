@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useDraggableScroll } from '@/hooks/use-draggable-scroll';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { MovieCard } from './MovieCard';
@@ -13,7 +13,7 @@ interface MovieRowProps {
 }
 
 export function MovieRow({ title, movies, isLoading, showDate }: MovieRowProps) {
-  const scrollRef = useRef<HTMLDivElement>(null);
+  const { ref: scrollRef, onMouseDown, onMouseLeave, onMouseUp, onMouseMove, isDragging } = useDraggableScroll();
 
   const scroll = (direction: 'left' | 'right') => {
     if (scrollRef.current) {
@@ -50,12 +50,18 @@ export function MovieRow({ title, movies, isLoading, showDate }: MovieRowProps) 
 
       <div
         ref={scrollRef}
-        className="flex gap-4 overflow-x-auto px-6 md:px-12 pb-4 scrollbar-hide"
+        onMouseDown={onMouseDown}
+        onMouseLeave={onMouseLeave}
+        onMouseUp={onMouseUp}
+        onMouseMove={onMouseMove}
+        className={`flex gap-4 overflow-x-auto px-6 md:px-12 pb-4 scrollbar-hide scroll-smooth select-none ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`}
       >
         {isLoading
           ? Array.from({ length: 8 }).map((_, i) => <MovieCardSkeleton key={i} />)
           : movies?.map((movie, i) => (
-              <MovieCard key={movie.id} movie={movie} index={i} showDate={showDate} />
+              <div key={movie.id} className={isDragging ? 'pointer-events-none' : ''} draggable={false}>
+                <MovieCard movie={movie} index={i} showDate={showDate} />
+              </div>
             ))
         }
       </div>

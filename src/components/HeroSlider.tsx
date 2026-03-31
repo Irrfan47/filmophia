@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom';
 import { Play, Info, Star, ChevronLeft, ChevronRight } from 'lucide-react';
 import { backdropUrl, type Movie } from '@/lib/tmdb';
 import { HeroSkeleton } from './Skeletons';
+import { useMovieVideos } from '@/hooks/use-movies';
+import { TrailerModal } from './TrailerModal';
 
 interface HeroSliderProps {
   movies?: Movie[];
@@ -12,7 +14,12 @@ interface HeroSliderProps {
 
 export function HeroSlider({ movies, isLoading }: HeroSliderProps) {
   const [current, setCurrent] = useState(0);
+  const [showTrailer, setShowTrailer] = useState(false);
   const items = movies?.slice(0, 6) || [];
+  
+  const movie = items[current];
+  const { data: videos } = useMovieVideos(movie?.id);
+  const trailer = videos?.results.find(v => v.type === 'Trailer' && v.site === 'YouTube');
 
   const next = useCallback(() => {
     setCurrent(prev => (prev + 1) % items.length);
@@ -29,8 +36,6 @@ export function HeroSlider({ movies, isLoading }: HeroSliderProps) {
   }, [next, items.length]);
 
   if (isLoading || items.length === 0) return <HeroSkeleton />;
-
-  const movie = items[current];
 
   return (
     <div className="relative h-[70vh] min-h-[500px] overflow-hidden">
@@ -76,13 +81,14 @@ export function HeroSlider({ movies, isLoading }: HeroSliderProps) {
               {movie.overview}
             </p>
             <div className="flex gap-3">
-              <Link
-                to={`/movie/${movie.id}`}
-                className="flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-xl font-semibold hover:bg-primary/90 transition-colors"
+              <button
+                onClick={() => setShowTrailer(true)}
+                disabled={!trailer}
+                className="flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-xl font-semibold hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <Play className="w-4 h-4 fill-current" />
-                Watch Trailer
-              </Link>
+                {trailer ? 'Watch Trailer' : 'No Trailer'}
+              </button>
               <Link
                 to={`/movie/${movie.id}`}
                 className="flex items-center gap-2 px-6 py-3 glass-hover font-semibold text-foreground"
@@ -115,6 +121,10 @@ export function HeroSlider({ movies, isLoading }: HeroSliderProps) {
           />
         ))}
       </div>
+
+      {showTrailer && trailer && (
+        <TrailerModal videoKey={trailer.key} onClose={() => setShowTrailer(false)} />
+      )}
     </div>
   );
 }

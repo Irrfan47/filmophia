@@ -4,17 +4,20 @@ export const IMG_BASE = 'https://image.tmdb.org/t/p';
 
 export interface Movie {
   id: number;
-  title: string;
+  title?: string;
+  name?: string;
   overview: string;
   poster_path: string | null;
   backdrop_path: string | null;
   vote_average: number;
   vote_count: number;
-  release_date: string;
+  release_date?: string;
+  first_air_date?: string;
   genre_ids: number[];
   popularity: number;
   original_language: string;
   adult: boolean;
+  media_type?: 'movie' | 'tv';
 }
 
 export interface MovieDetail extends Movie {
@@ -24,6 +27,8 @@ export interface MovieDetail extends Movie {
   budget: number;
   revenue: number;
   status: string;
+  homepage: string;
+  belongs_to_collection: { id: number; name: string; poster_path: string | null; backdrop_path: string | null } | null;
   spoken_languages: { english_name: string; iso_639_1: string }[];
   production_companies: { id: number; name: string; logo_path: string | null }[];
 }
@@ -99,6 +104,45 @@ export const tmdb = {
 
   discover: (params: Record<string, string> = {}, page = 1) =>
     fetchTMDB<TMDBResponse<Movie>>('/discover/movie', { ...params, page: String(page) }),
+
+  personDetails: (id: number) =>
+    fetchTMDB<any>(`/person/${id}`),
+
+  personMovieCredits: (id: number) =>
+    fetchTMDB<{ cast: Movie[] }>(`/person/${id}/movie_credits`),
+
+  images: (id: number) =>
+    fetchTMDB<{ backdrops: any[]; posters: any[]; logos: any[] }>(`/movie/${id}/images`),
+
+  reviews: (id: number) =>
+    fetchTMDB<{ results: any[] }>(`/movie/${id}/reviews`),
+
+  keywords: (id: number) =>
+    fetchTMDB<{ keywords: any[] }>(`/movie/${id}/keywords`),
+
+  watchProviders: (id: number) =>
+    fetchTMDB<{ results: Record<string, any> }>(`/movie/${id}/watch/providers`),
+
+  // TV Shows
+  trendingTv: () => fetchTMDB<{ results: any[] }>('/trending/tv/day'),
+  popularTv: () => fetchTMDB<{ results: any[] }>('/tv/popular'),
+  topRatedTv: () => fetchTMDB<{ results: any[] }>('/tv/top_rated'),
+  tvDetails: (id: number) => fetchTMDB<any>(`/tv/${id}`),
+  tvCredits: (id: number) => fetchTMDB<any>(`/tv/${id}/credits`),
+  tvSeason: (id: number, season: number) => fetchTMDB<any>(`/tv/${id}/season/${season}`),
+  tvVideos: (id: number) => fetchTMDB<any>(`/tv/${id}/videos`),
+  searchTv: (query: string) => fetchTMDB<{ results: any[] }>(`/search/tv?query=${encodeURIComponent(query)}`),
+
+  // External IDs & Links
+  movieExternalIds: (id: number) => fetchTMDB<any>(`/movie/${id}/external_ids`),
+  tvExternalIds: (id: number) => fetchTMDB<any>(`/tv/${id}/external_ids`),
+  personExternalIds: (id: number) => fetchTMDB<any>(`/person/${id}/external_ids`),
+
+  // Collections (Sagas)
+  collection: (id: number) => fetchTMDB<any>(`/collection/${id}`),
+
+  // TV Season Details (Episodes)
+  tvSeasonDetails: (id: number, season: number) => fetchTMDB<any>(`/tv/${id}/season/${season}`),
 };
 
 export function posterUrl(path: string | null, size = 'w500') {

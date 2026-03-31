@@ -20,10 +20,10 @@ export function SearchBar() {
     timerRef.current = setTimeout(async () => {
       try {
         const data = await tmdb.search(query);
-        setResults(data.results.slice(0, 6));
+        setResults(data.results.slice(0, 8));
       } catch { setResults([]); }
       setLoading(false);
-    }, 400);
+    }, 200);
     return () => clearTimeout(timerRef.current);
   }, [query]);
 
