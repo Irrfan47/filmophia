@@ -20,14 +20,24 @@ import {
   SheetTrigger 
 } from '@/components/ui/sheet';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { User, LogOut, Settings, Heart, Menu, X, Home, Compass, Info } from 'lucide-react';
+import { User, LogOut, Settings, Heart, Menu, X, Home, Compass, Info, Globe, Check } from 'lucide-react';
+import { useQueryClient } from '@tanstack/react-query';
+import { LANGUAGES, getTMDBLanguage, setTMDBLanguage } from '@/lib/tmdb';
 
 export function Navbar() {
   const { user, signOut } = useAuth();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const [currentLang, setCurrentLang] = useState(getTMDBLanguage());
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState<'login' | 'signup'>('login');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const handleLanguageChange = (code: string) => {
+    setTMDBLanguage(code);
+    setCurrentLang(code);
+    queryClient.invalidateQueries();
+  };
 
   const openAuth = (mode: 'login' | 'signup') => {
     setAuthMode(mode);
@@ -92,16 +102,42 @@ export function Navbar() {
           </div>
         </div>
 
-        {/* Right Side: Search + Auth */}
+        {/* Right Side: Search + Language + Auth */}
         <div className="flex items-center gap-4">
-          <div className="hidden lg:block w-72">
+          <div className="hidden lg:block w-64 mr-2">
             <SearchBar />
           </div>
 
+          {/* Language Switcher */}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon" className="h-9 w-9 rounded-xl glass-hover border border-white/5 relative active:scale-95 transition-all">
+                <Globe className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-primary rounded-full border-2 border-background animate-pulse" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="w-48" align="end">
+              <DropdownMenuLabel className="flex items-center gap-2 opacity-70 text-[10px] uppercase font-black tracking-widest pb-3">
+                <Globe className="w-3 h-3" /> Language Settings
+              </DropdownMenuLabel>
+              <DropdownMenuSeparator className="bg-white/5" />
+              {LANGUAGES.map((lang) => (
+                <DropdownMenuItem 
+                  key={lang.code}
+                  onClick={() => handleLanguageChange(lang.code)}
+                  className={`flex items-center justify-between py-2.5 px-4 cursor-pointer transition-colors ${currentLang === lang.code ? 'bg-primary/10 text-primary font-bold' : 'hover:bg-white/5'}`}
+                >
+                  <span className="text-sm">{lang.name}</span>
+                  {currentLang === lang.code && <Check className="w-4 h-4" />}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+
           {!user ? (
             <div className="flex items-center gap-2">
-              <Button variant="ghost" size="sm" onClick={() => openAuth('login')} className="hidden sm:inline-flex">Login</Button>
-              <Button size="sm" onClick={() => openAuth('signup')}>Sign Up</Button>
+              <Button variant="ghost" size="sm" onClick={() => openAuth('login')} className="hidden sm:inline-flex rounded-xl font-bold">Login</Button>
+              <Button size="sm" onClick={() => openAuth('signup')} className="rounded-xl font-black">Sign Up</Button>
             </div>
           ) : (
             <div className="flex items-center gap-3">

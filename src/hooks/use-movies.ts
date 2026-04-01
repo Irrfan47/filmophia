@@ -1,37 +1,37 @@
 import { useQuery, useInfiniteQuery } from '@tanstack/react-query';
-import { tmdb } from '@/lib/tmdb';
+import { tmdb, getTMDBLanguage } from '@/lib/tmdb';
 
 export function useTrending() {
   return useQuery({
-    queryKey: ['trending'],
+    queryKey: ['trending', getTMDBLanguage()],
     queryFn: () => tmdb.trending(),
   });
 }
 
 export function usePopular() {
   return useQuery({
-    queryKey: ['popular'],
+    queryKey: ['popular', getTMDBLanguage()],
     queryFn: () => tmdb.popular(),
   });
 }
 
 export function useTopRated() {
   return useQuery({
-    queryKey: ['topRated'],
+    queryKey: ['topRated', getTMDBLanguage()],
     queryFn: () => tmdb.topRated(),
   });
 }
 
 export function useUpcoming() {
   return useQuery({
-    queryKey: ['upcoming'],
+    queryKey: ['upcoming', getTMDBLanguage()],
     queryFn: () => tmdb.upcoming(),
   });
 }
 
 export function useMovieDetails(id: number) {
   return useQuery({
-    queryKey: ['movie', id],
+    queryKey: ['movie', id, getTMDBLanguage()],
     queryFn: () => tmdb.details(id),
     enabled: !!id,
   });
@@ -39,7 +39,7 @@ export function useMovieDetails(id: number) {
 
 export function useMovieCredits(id: number) {
   return useQuery({
-    queryKey: ['credits', id],
+    queryKey: ['credits', id, getTMDBLanguage()],
     queryFn: () => tmdb.credits(id),
     enabled: !!id,
   });
@@ -47,7 +47,7 @@ export function useMovieCredits(id: number) {
 
 export function useMovieVideos(id: number) {
   return useQuery({
-    queryKey: ['videos', id],
+    queryKey: ['videos', id, getTMDBLanguage()],
     queryFn: () => tmdb.videos(id),
     enabled: !!id,
   });
@@ -55,7 +55,7 @@ export function useMovieVideos(id: number) {
 
 export function useSimilarMovies(id: number) {
   return useQuery({
-    queryKey: ['similar', id],
+    queryKey: ['similar', id, getTMDBLanguage()],
     queryFn: () => tmdb.similar(id),
     enabled: !!id,
   });
@@ -63,14 +63,14 @@ export function useSimilarMovies(id: number) {
 
 export function useGenres() {
   return useQuery({
-    queryKey: ['genres'],
+    queryKey: ['genres', getTMDBLanguage()],
     queryFn: () => tmdb.genres(),
   });
 }
 
 export function useSearchMovies(query: string) {
   return useInfiniteQuery({
-    queryKey: ['search', query],
+    queryKey: ['search', query, getTMDBLanguage()],
     queryFn: ({ pageParam = 1 }) => tmdb.search(query, pageParam as number),
     getNextPageParam: (last) => last.page < last.total_pages ? last.page + 1 : undefined,
     initialPageParam: 1,
@@ -81,7 +81,7 @@ export function useSearchMovies(query: string) {
 export function useDiscoverMovies(params: Record<string, string>) {
   const key = JSON.stringify(params);
   return useInfiniteQuery({
-    queryKey: ['discover', key],
+    queryKey: ['discover', key, getTMDBLanguage()],
     queryFn: ({ pageParam = 1 }) => tmdb.discover(params, pageParam as number),
     getNextPageParam: (last) => last.page < last.total_pages ? last.page + 1 : undefined,
     initialPageParam: 1,
@@ -90,7 +90,7 @@ export function useDiscoverMovies(params: Record<string, string>) {
 
 export function useMoviesByGenre(genreId: number) {
   return useQuery({
-    queryKey: ['genre-movies', genreId],
+    queryKey: ['genre-movies', genreId, getTMDBLanguage()],
     queryFn: () => tmdb.discover({ with_genres: String(genreId) }),
     enabled: !!genreId,
   });
@@ -98,14 +98,14 @@ export function useMoviesByGenre(genreId: number) {
 
 export function useAnimeMovies() {
   return useQuery({
-    queryKey: ['anime-movies'],
+    queryKey: ['anime-movies', getTMDBLanguage()],
     queryFn: () => tmdb.discover({ with_genres: '16', with_origin_country: 'JP' }),
   });
 }
 
 export function usePersonDetails(id: number) {
   return useQuery({
-    queryKey: ['person', id],
+    queryKey: ['person', id, getTMDBLanguage()],
     queryFn: () => tmdb.personDetails(id),
     enabled: !!id,
   });
@@ -113,7 +113,7 @@ export function usePersonDetails(id: number) {
 
 export function usePersonMovieCredits(id: number) {
   return useQuery({
-    queryKey: ['person-credits', id],
+    queryKey: ['person-credits', id, getTMDBLanguage()],
     queryFn: () => tmdb.personMovieCredits(id),
     enabled: !!id,
   });
@@ -121,7 +121,7 @@ export function usePersonMovieCredits(id: number) {
 
 export function useMovieImages(id: number) {
   return useQuery({
-    queryKey: ['images', id],
+    queryKey: ['images', id, getTMDBLanguage()],
     queryFn: () => tmdb.images(id),
     enabled: !!id,
   });
@@ -129,7 +129,7 @@ export function useMovieImages(id: number) {
 
 export function useMovieReviews(id: number) {
   return useQuery({
-    queryKey: ['reviews', id],
+    queryKey: ['reviews', id, getTMDBLanguage()],
     queryFn: () => tmdb.reviews(id),
     enabled: !!id,
   });
@@ -137,7 +137,7 @@ export function useMovieReviews(id: number) {
 
 export function useMovieKeywords(id: number) {
   return useQuery({
-    queryKey: ['keywords', id],
+    queryKey: ['keywords', id, getTMDBLanguage()],
     queryFn: () => tmdb.keywords(id),
     enabled: !!id,
   });
@@ -145,7 +145,7 @@ export function useMovieKeywords(id: number) {
 
 export function useWatchProviders(id: number) {
   return useQuery({
-    queryKey: ['watch-providers', id],
+    queryKey: ['watch-providers', id, getTMDBLanguage()],
     queryFn: () => tmdb.watchProviders(id),
     enabled: !!id,
   });
@@ -154,28 +154,28 @@ export function useWatchProviders(id: number) {
 // TV Hooks
 export function useTrendingTv() {
   return useQuery({
-    queryKey: ['trending-tv'],
+    queryKey: ['trending-tv', getTMDBLanguage()],
     queryFn: () => tmdb.trendingTv(),
   });
 }
 
 export function usePopularTv() {
   return useQuery({
-    queryKey: ['popular-tv'],
+    queryKey: ['popular-tv', getTMDBLanguage()],
     queryFn: () => tmdb.popularTv(),
   });
 }
 
 export function useTopRatedTv() {
   return useQuery({
-    queryKey: ['top-rated-tv'],
+    queryKey: ['top-rated-tv', getTMDBLanguage()],
     queryFn: () => tmdb.topRatedTv(),
   });
 }
 
 export function useTvDetails(id: number) {
   return useQuery({
-    queryKey: ['tv-details', id],
+    queryKey: ['tv-details', id, getTMDBLanguage()],
     queryFn: () => tmdb.tvDetails(id),
     enabled: !!id,
   });
@@ -183,7 +183,7 @@ export function useTvDetails(id: number) {
 
 export function useTvCredits(id: number) {
   return useQuery({
-    queryKey: ['tv-credits', id],
+    queryKey: ['tv-credits', id, getTMDBLanguage()],
     queryFn: () => tmdb.tvCredits(id),
     enabled: !!id,
   });
@@ -191,7 +191,7 @@ export function useTvCredits(id: number) {
 
 export function useTvVideos(id: number) {
   return useQuery({
-    queryKey: ['tv-videos', id],
+    queryKey: ['tv-videos', id, getTMDBLanguage()],
     queryFn: () => tmdb.tvVideos(id),
     enabled: !!id,
   });
@@ -199,7 +199,7 @@ export function useTvVideos(id: number) {
 
 export function useSimilarTv(id: number) {
   return useQuery({
-    queryKey: ['similar-tv', id],
+    queryKey: ['similar-tv', id, getTMDBLanguage()],
     queryFn: () => tmdb.tvSimilar(id),
     enabled: !!id,
   });
@@ -207,7 +207,7 @@ export function useSimilarTv(id: number) {
 
 export function useTvImages(id: number) {
   return useQuery({
-    queryKey: ['tv-images', id],
+    queryKey: ['tv-images', id, getTMDBLanguage()],
     queryFn: () => tmdb.tvImages(id),
     enabled: !!id,
   });
@@ -215,7 +215,7 @@ export function useTvImages(id: number) {
 
 export function useTvReviews(id: number) {
   return useQuery({
-    queryKey: ['tv-reviews', id],
+    queryKey: ['tv-reviews', id, getTMDBLanguage()],
     queryFn: () => tmdb.tvReviews(id),
     enabled: !!id,
   });
@@ -223,7 +223,7 @@ export function useTvReviews(id: number) {
 
 export function useTvKeywords(id: number) {
   return useQuery({
-    queryKey: ['tv-keywords', id],
+    queryKey: ['tv-keywords', id, getTMDBLanguage()],
     queryFn: () => tmdb.tvKeywords(id),
     enabled: !!id,
   });
@@ -231,7 +231,7 @@ export function useTvKeywords(id: number) {
 
 export function useTvWatchProviders(id: number) {
   return useQuery({
-    queryKey: ['tv-watch-providers', id],
+    queryKey: ['tv-watch-providers', id, getTMDBLanguage()],
     queryFn: () => tmdb.tvWatchProviders(id),
     enabled: !!id,
   });
@@ -240,7 +240,7 @@ export function useTvWatchProviders(id: number) {
 // Deep Analytics & External Data
 export function useMovieSocial(id: number) {
   return useQuery({
-    queryKey: ['movie-social', id],
+    queryKey: ['movie-social', id, getTMDBLanguage()],
     queryFn: () => tmdb.movieExternalIds(id),
     enabled: !!id,
   });
@@ -248,7 +248,7 @@ export function useMovieSocial(id: number) {
 
 export function useTvSocial(id: number) {
   return useQuery({
-    queryKey: ['tv-social', id],
+    queryKey: ['tv-social', id, getTMDBLanguage()],
     queryFn: () => tmdb.tvExternalIds(id),
     enabled: !!id,
   });
@@ -256,7 +256,7 @@ export function useTvSocial(id: number) {
 
 export function usePersonSocial(id: number) {
   return useQuery({
-    queryKey: ['person-social', id],
+    queryKey: ['person-social', id, getTMDBLanguage()],
     queryFn: () => tmdb.personExternalIds(id),
     enabled: !!id,
   });
@@ -264,7 +264,7 @@ export function usePersonSocial(id: number) {
 
 export function useCollection(id: number) {
   return useQuery({
-    queryKey: ['collection', id],
+    queryKey: ['collection', id, getTMDBLanguage()],
     queryFn: () => tmdb.collection(id),
     enabled: !!id,
   });
@@ -272,7 +272,7 @@ export function useCollection(id: number) {
 
 export function useTvSeason(id: number, seasonNumber: number) {
   return useQuery({
-    queryKey: ['tv-season', id, seasonNumber],
+    queryKey: ['tv-season', id, seasonNumber, getTMDBLanguage()],
     queryFn: () => tmdb.tvSeasonDetails(id, seasonNumber),
     enabled: !!id && seasonNumber !== undefined,
   });

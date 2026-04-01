@@ -54,6 +54,14 @@ export interface Genre {
   name: string;
 }
 
+export const LANGUAGES = [
+  { name: 'English', code: 'en-US' },
+  { name: 'Burmese', code: 'my-MM' },
+  { name: 'Japanese', code: 'ja-JP' },
+  { name: 'Chinese', code: 'zh-CN' },
+  { name: 'Spanish', code: 'es-ES' },
+];
+
 export interface TMDBResponse<T> {
   page: number;
   results: T[];
@@ -61,9 +69,23 @@ export interface TMDBResponse<T> {
   total_results: number;
 }
 
+let currentLanguage = localStorage.getItem('filmophia_lang') || 'en-US';
+
+export function setTMDBLanguage(lang: string) {
+  currentLanguage = lang;
+  localStorage.setItem('filmophia_lang', lang);
+  // Reloading or invalidating cache would be needed here in a real app, 
+  // but for now we'll just update the variable.
+}
+
+export function getTMDBLanguage() {
+  return currentLanguage;
+}
+
 async function fetchTMDB<T>(endpoint: string, params: Record<string, string> = {}): Promise<T> {
   const url = new URL(`${BASE_URL}${endpoint}`);
   url.searchParams.set('api_key', API_KEY);
+  url.searchParams.set('language', currentLanguage);
   Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
 
   const res = await fetch(url.toString());
