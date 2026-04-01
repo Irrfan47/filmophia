@@ -70,14 +70,14 @@ const TvDetail = () => {
       <Navbar />
 
       {/* Backdrop */}
-      <div className="relative h-[65vh] min-h-[500px]">
+      <div className="relative h-[45vh] md:h-[65vh] min-h-[400px] md:min-h-[500px]">
         <img src={backdropUrl(tv.backdrop_path)} alt="" className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-r from-background/70 to-transparent" />
       </div>
 
       {/* Content */}
-      <div className="w-full max-w-[1920px] mx-auto px-6 md:px-12 -mt-64 relative z-10">
+      <div className="w-full max-w-[1920px] mx-auto px-6 md:px-12 -mt-32 md:-mt-64 relative z-10">
         <motion.div 
           initial={{ opacity: 0, y: 30 }} 
           animate={{ opacity: 1, y: 0 }} 
@@ -89,7 +89,7 @@ const TvDetail = () => {
                <img
                   src={posterUrl(tv.poster_path, 'w500')}
                   alt={tv.name}
-                  className="w-56 md:w-72 rounded-3xl shadow-[0_30px_60px_rgba(0,0,0,0.7)] border border-white/10 group-hover:scale-[1.02] transition-transform duration-500"
+                  className="w-40 sm:w-56 md:w-72 rounded-3xl shadow-[0_30px_60px_rgba(0,0,0,0.7)] border border-white/10 group-hover:scale-[1.02] transition-transform duration-500"
                />
                <div className="absolute -bottom-4 -right-4 w-20 h-20 bg-primary rounded-2xl flex flex-col items-center justify-center shadow-2xl border-4 border-background rotate-12 group-hover:rotate-0 transition-transform">
                   <span className="text-2xl font-black text-white">{tv.vote_average.toFixed(1)}</span>
@@ -128,10 +128,10 @@ const TvDetail = () => {
                 <span className="text-xs font-black uppercase tracking-[0.3em] text-primary">TV Showcase</span>
               </div>
               
-              <h1 className="text-5xl md:text-8xl font-display font-black tracking-tighter text-foreground leading-[0.8] drop-shadow-2xl">
+              <h1 className="text-3xl sm:text-5xl md:text-8xl font-display font-black tracking-tighter text-foreground leading-[0.9] md:leading-[0.8] drop-shadow-2xl">
                 {tv.name}
               </h1>
-              {tv.tagline && <p className="text-2xl text-muted-foreground italic font-medium max-w-2xl">"{tv.tagline}"</p>}
+              {tv.tagline && <p className="text-lg md:text-2xl text-muted-foreground italic font-medium max-w-2xl">"{tv.tagline}"</p>}
             </div>
 
             <div className="flex flex-wrap items-center gap-4 text-sm font-bold">
@@ -190,20 +190,20 @@ const TvDetail = () => {
 
             <p className="text-xl text-foreground/70 leading-relaxed max-w-4xl font-medium line-clamp-6 hover:line-clamp-none transition-all cursor-default">{tv.overview}</p>
 
-            <div className="flex flex-wrap gap-6 pt-6 items-center">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-4 pt-6 items-start sm:items-center">
               {trailer && (
                 <button
                   onClick={() => setShowTrailer(true)}
-                  className="group flex items-center gap-4 px-12 py-5 bg-primary text-primary-foreground rounded-[2rem] font-black shadow-[0_20px_40px_rgba(239,68,68,0.4)] hover:scale-105 active:scale-95 transition-all"
+                  className="group flex items-center justify-center gap-4 px-8 md:px-12 py-4 md:py-5 bg-primary text-primary-foreground rounded-[2rem] font-black shadow-[0_20px_40px_rgba(239,68,68,0.4)] hover:scale-105 active:scale-95 transition-all w-full sm:w-auto"
                 >
-                  <Play className="w-6 h-6 fill-current group-hover:animate-pulse" /> Watch Trailer
+                  <Play className="w-5 h-5 md:w-6 md:h-6 fill-current group-hover:animate-pulse" /> Watch Trailer
                 </button>
               )}
               <button
                 onClick={() => toggleFavorite(tvId)}
-                className="flex items-center gap-4 px-10 py-5 glass-hover text-foreground rounded-[2rem] font-black border-2 border-white/5 active:scale-95 transition-all"
+                className="flex items-center justify-center gap-4 px-8 md:px-10 py-4 md:py-5 glass-hover text-foreground rounded-[2rem] font-black border-2 border-white/5 active:scale-95 transition-all w-full sm:w-auto"
               >
-                <Heart className={`w-6 h-6 ${fav ? 'fill-primary text-primary' : ''}`} />
+                <Heart className={`w-5 h-5 md:w-6 md:h-6 ${fav ? 'fill-primary text-primary' : ''}`} />
                 {fav ? 'On My List' : 'Add to List'}
               </button>
 

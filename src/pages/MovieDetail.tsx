@@ -61,14 +61,14 @@ const MovieDetail = () => {
       <Navbar />
 
       {/* Backdrop */}
-      <div className="relative h-[60vh] min-h-[400px]">
+      <div className="relative h-[45vh] md:h-[60vh] min-h-[350px] md:min-h-[400px]">
         <img src={backdropUrl(movie.backdrop_path)} alt="" className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-r from-background/80 to-transparent" />
       </div>
 
       {/* Content */}
-      <div className="w-full max-w-[1920px] mx-auto px-6 md:px-12 -mt-64 relative z-10">
+      <div className="w-full max-w-[1920px] mx-auto px-6 md:px-12 -mt-32 md:-mt-64 relative z-10">
         <motion.div 
           initial={{ opacity: 0, y: 30 }} 
           animate={{ opacity: 1, y: 0 }} 
@@ -79,7 +79,7 @@ const MovieDetail = () => {
             <img
               src={posterUrl(movie.poster_path, 'w500')}
               alt={movie.title}
-              className="w-48 md:w-64 rounded-2xl shadow-2xl"
+              className="w-32 sm:w-48 md:w-64 rounded-2xl shadow-2xl"
             />
           </div>
 
@@ -88,7 +88,7 @@ const MovieDetail = () => {
             <Link to="/" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors">
               <ArrowLeft className="w-4 h-4" /> Back
             </Link>
-            <h1 className="text-3xl md:text-5xl font-display font-bold text-foreground">{movie.title}</h1>
+            <h1 className="text-2xl sm:text-3xl md:text-5xl font-display font-bold text-foreground leading-tight">{movie.title}</h1>
             {movie.tagline && <p className="text-muted-foreground italic">"{movie.tagline}"</p>}
 
             <div className="flex flex-wrap items-center gap-4 text-sm">
@@ -159,18 +159,18 @@ const MovieDetail = () => {
               </div>
             )}
 
-            <div className="flex gap-4 pt-4 items-center">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-4 pt-4 items-start sm:items-center">
               {trailer && (
                 <button
                   onClick={() => setShowTrailer(true)}
-                  className="flex items-center gap-3 px-10 py-4 bg-primary text-primary-foreground rounded-2xl font-black shadow-[0_10px_30px_rgba(239,68,68,0.3)] hover:scale-105 active:scale-95 transition-all"
+                  className="flex items-center justify-center gap-3 px-8 md:px-10 py-3 md:py-4 bg-primary text-primary-foreground rounded-2xl font-black shadow-[0_10px_30px_rgba(239,68,68,0.3)] hover:scale-105 active:scale-95 transition-all w-full sm:w-auto"
                 >
                   <Play className="w-5 h-5 fill-current" /> Watch Trailer
                 </button>
               )}
               <button
                 onClick={() => toggleFavorite(movieId)}
-                className="flex items-center gap-3 px-8 py-4 glass-hover text-foreground rounded-2xl font-bold border border-white/10 active:scale-95 transition-all"
+                className="flex items-center justify-center gap-3 px-8 md:px-8 py-3 md:py-4 glass-hover text-foreground rounded-2xl font-bold border border-white/10 active:scale-95 transition-all w-full sm:w-auto"
               >
                 <Heart className={`w-5 h-5 ${fav ? 'fill-primary text-primary' : ''}`} />
                 {fav ? 'On My List' : 'Add to List'}
