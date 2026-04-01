@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Play, Info, Volume2, VolumeX, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useTrending, useMovieVideos } from '@/hooks/use-movies';
-import { backdropUrl } from '@/lib/tmdb';
+import { backdropUrl, posterUrl } from '@/lib/tmdb';
 
 export function HomeHero() {
   const navigate = useNavigate();
@@ -13,6 +13,14 @@ export function HomeHero() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isMuted, setIsMuted] = useState(true);
   const [showVideo, setShowVideo] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.matchMedia('(max-width: 768px)').matches);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
   
   const currentMovie = movies[currentIndex];
   const { data: videos } = useMovieVideos(currentMovie?.id || 0);
@@ -21,6 +29,11 @@ export function HomeHero() {
   // Reset video state when switching movies
   useEffect(() => {
     setShowVideo(false);
+    
+    // Check if we are on desktop
+    const isDesktop = window.matchMedia('(min-width: 768px)').matches;
+    if (!isDesktop) return;
+
     const timer = setTimeout(() => {
       if (trailer) setShowVideo(true);
     }, 2000);
@@ -67,7 +80,10 @@ export function HomeHero() {
           ) : (
             <motion.img
               key={`img-${currentMovie.id}`}
-              src={backdropUrl(currentMovie.backdrop_path, 'original')}
+              src={isMobile 
+                ? posterUrl(currentMovie.poster_path, 'w780') 
+                : backdropUrl(currentMovie.backdrop_path, 'original')
+              }
               alt={currentMovie.title}
               className="w-full h-full object-cover"
               initial={{ opacity: 0, scale: 1.1 }}

@@ -4,7 +4,11 @@ import { Search, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { tmdb, posterUrl, type Movie } from '@/lib/tmdb';
 
-export function SearchBar() {
+interface SearchBarProps {
+  onSelect?: () => void;
+}
+
+export function SearchBar({ onSelect }: SearchBarProps) {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<Movie[]>([]);
   const [open, setOpen] = useState(false);
@@ -12,6 +16,19 @@ export function SearchBar() {
   const navigate = useNavigate();
   const ref = useRef<HTMLDivElement>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout>>();
+
+  const handleItemClick = (movieId: number) => {
+    navigate(`/movie/${movieId}`);
+    setOpen(false);
+    setQuery('');
+    onSelect?.();
+  };
+
+  const handleAllResultsClick = () => {
+    navigate(`/search?q=${encodeURIComponent(query)}`);
+    setOpen(false);
+    onSelect?.();
+  };
 
   useEffect(() => {
     if (query.length < 2) { setResults([]); return; }
@@ -38,8 +55,7 @@ export function SearchBar() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (query.trim()) {
-      navigate(`/search?q=${encodeURIComponent(query.trim())}`);
-      setOpen(false);
+      handleAllResultsClick();
     }
   };
 
@@ -74,7 +90,7 @@ export function SearchBar() {
             {results.map(movie => (
               <button
                 key={movie.id}
-                onClick={() => { navigate(`/movie/${movie.id}`); setOpen(false); setQuery(''); }}
+                onClick={() => handleItemClick(movie.id)}
                 className="flex items-center gap-3 w-full p-3 hover:bg-secondary/50 transition-colors text-left"
               >
                 <img src={posterUrl(movie.poster_path, 'w92')} alt="" className="w-10 h-14 rounded object-cover" />
@@ -85,7 +101,7 @@ export function SearchBar() {
               </button>
             ))}
             <button
-              onClick={() => { navigate(`/search?q=${encodeURIComponent(query)}`); setOpen(false); }}
+              onClick={handleAllResultsClick}
               className="w-full p-3 text-center text-sm text-primary hover:bg-secondary/50 transition-colors border-t border-border"
             >
               View all results

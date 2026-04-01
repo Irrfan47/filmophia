@@ -3,16 +3,17 @@ import { motion } from 'framer-motion';
 import { Star, Heart, Calendar } from 'lucide-react';
 import { posterUrl, type Movie } from '@/lib/tmdb';
 import { useFavorites } from '@/hooks/use-favorites';
-import { format, parseISO } from 'date-fns';
+import { cn } from '@/lib/utils';
 
 interface MovieCardProps {
   movie: Movie;
   index?: number;
   showDate?: boolean;
   onClick?: () => void;
+  className?: string;
 }
 
-export function MovieCard({ movie, index = 0, showDate, onClick }: MovieCardProps) {
+export function MovieCard({ movie, index = 0, showDate, onClick, className }: MovieCardProps) {
   const { isFavorite, toggleFavorite } = useFavorites();
   const fav = isFavorite(movie.id);
 
@@ -27,7 +28,7 @@ export function MovieCard({ movie, index = 0, showDate, onClick }: MovieCardProp
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.05, duration: 0.4 }}
-      className="group relative flex-shrink-0 w-[180px] sm:w-[200px] md:w-[220px]"
+      className={cn("group relative flex-shrink-0", className)}
     >
       <Link to={linkPath} onClick={onClick} className="block">
         <div className="relative overflow-hidden rounded-xl card-glow border border-white/5">

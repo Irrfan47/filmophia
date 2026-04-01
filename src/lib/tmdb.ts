@@ -128,9 +128,14 @@ export const tmdb = {
   popularTv: () => fetchTMDB<{ results: any[] }>('/tv/popular'),
   topRatedTv: () => fetchTMDB<{ results: any[] }>('/tv/top_rated'),
   tvDetails: (id: number) => fetchTMDB<any>(`/tv/${id}`),
-  tvCredits: (id: number) => fetchTMDB<any>(`/tv/${id}/credits`),
+  tvCredits: (id: number) => fetchTMDB<{ cast: Cast[] }>(`/tv/${id}/credits`),
   tvSeason: (id: number, season: number) => fetchTMDB<any>(`/tv/${id}/season/${season}`),
-  tvVideos: (id: number) => fetchTMDB<any>(`/tv/${id}/videos`),
+  tvVideos: (id: number) => fetchTMDB<{ results: Video[] }>(`/tv/${id}/videos`),
+  tvSimilar: (id: number) => fetchTMDB<TMDBResponse<Movie>>(`/tv/${id}/similar`),
+  tvImages: (id: number) => fetchTMDB<{ backdrops: any[]; posters: any[]; logos: any[] }>(`/tv/${id}/images`),
+  tvReviews: (id: number) => fetchTMDB<{ results: any[] }>(`/tv/${id}/reviews`),
+  tvKeywords: (id: number) => fetchTMDB<{ results: any[] }>(`/tv/${id}/keywords`),
+  tvWatchProviders: (id: number) => fetchTMDB<{ results: Record<string, any> }>(`/tv/${id}/watch/providers`),
   searchTv: (query: string) => fetchTMDB<{ results: any[] }>(`/search/tv?query=${encodeURIComponent(query)}`),
 
   // External IDs & Links

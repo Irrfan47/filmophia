@@ -10,8 +10,8 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
-# Local env files
-.env
+# Local env files (Unblocked for Lovable Hosting)
+# .env 
 .env.local
 .env.development.local
 .env.test.local

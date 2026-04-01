@@ -181,6 +181,62 @@ export function useTvDetails(id: number) {
   });
 }
 
+export function useTvCredits(id: number) {
+  return useQuery({
+    queryKey: ['tv-credits', id],
+    queryFn: () => tmdb.tvCredits(id),
+    enabled: !!id,
+  });
+}
+
+export function useTvVideos(id: number) {
+  return useQuery({
+    queryKey: ['tv-videos', id],
+    queryFn: () => tmdb.tvVideos(id),
+    enabled: !!id,
+  });
+}
+
+export function useSimilarTv(id: number) {
+  return useQuery({
+    queryKey: ['similar-tv', id],
+    queryFn: () => tmdb.tvSimilar(id),
+    enabled: !!id,
+  });
+}
+
+export function useTvImages(id: number) {
+  return useQuery({
+    queryKey: ['tv-images', id],
+    queryFn: () => tmdb.tvImages(id),
+    enabled: !!id,
+  });
+}
+
+export function useTvReviews(id: number) {
+  return useQuery({
+    queryKey: ['tv-reviews', id],
+    queryFn: () => tmdb.tvReviews(id),
+    enabled: !!id,
+  });
+}
+
+export function useTvKeywords(id: number) {
+  return useQuery({
+    queryKey: ['tv-keywords', id],
+    queryFn: () => tmdb.tvKeywords(id),
+    enabled: !!id,
+  });
+}
+
+export function useTvWatchProviders(id: number) {
+  return useQuery({
+    queryKey: ['tv-watch-providers', id],
+    queryFn: () => tmdb.tvWatchProviders(id),
+    enabled: !!id,
+  });
+}
+
 // Deep Analytics & External Data
 export function useMovieSocial(id: number) {
   return useQuery({

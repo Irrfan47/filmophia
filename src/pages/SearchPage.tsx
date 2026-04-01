@@ -143,8 +143,8 @@ const SearchPage = () => {
         {/* Results Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
           {results.isLoading
-            ? Array.from({ length: 18 }).map((_, i) => <MovieCardSkeleton key={i} />)
-            : allMovies.map((movie, i) => <MovieCard key={`${movie.id}-${i}`} movie={movie} index={i} />)
+            ? Array.from({ length: 18 }).map((_, i) => <MovieCardSkeleton key={i} className="w-full" />)
+            : allMovies.map((movie, i) => <MovieCard key={`${movie.id}-${i}`} movie={movie} index={i} className="w-full" />)
           }
         </div>
 

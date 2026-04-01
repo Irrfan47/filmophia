@@ -1,6 +1,8 @@
-export function MovieCardSkeleton() {
+import { cn } from '@/lib/utils';
+
+export function MovieCardSkeleton({ className }: { className?: string }) {
   return (
-    <div className="flex-shrink-0 w-[180px] sm:w-[200px] md:w-[220px]">
+    <div className={cn("flex-shrink-0 w-[180px] sm:w-[200px] md:w-[220px] lg:w-[240px]", className)}>
       <div className="skeleton-shimmer rounded-xl aspect-[2/3]" />
       <div className="mt-2 space-y-1.5">
         <div className="skeleton-shimmer h-3 w-3/4 rounded" />

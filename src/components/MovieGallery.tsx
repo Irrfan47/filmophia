@@ -1,17 +1,22 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Download, X, Maximize2, ChevronLeft, ChevronRight } from 'lucide-react';
-import { useMovieImages } from '@/hooks/use-movies';
+import { useMovieImages, useTvImages } from '@/hooks/use-movies';
 import { IMG_BASE } from '@/lib/tmdb';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { useDraggableScroll } from '@/hooks/use-draggable-scroll';
 
 interface MovieGalleryProps {
   movieId: number;
+  mediaType?: 'movie' | 'tv';
 }
 
-export const MovieGallery: React.FC<MovieGalleryProps> = ({ movieId }) => {
-  const { data: images, isLoading } = useMovieImages(movieId);
+export const MovieGallery: React.FC<MovieGalleryProps> = ({ movieId, mediaType = 'movie' }) => {
+  const movieImages = useMovieImages(mediaType === 'movie' ? movieId : 0);
+  const tvImages = useTvImages(mediaType === 'tv' ? movieId : 0);
+  
+  const images = mediaType === 'movie' ? movieImages.data : tvImages.data;
+  const isLoading = mediaType === 'movie' ? movieImages.isLoading : tvImages.isLoading;
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [isDownloading, setIsDownloading] = useState(false);
   const { ref: scrollRef, onMouseDown, onMouseLeave, onMouseUp, onMouseMove, isDragging } = useDraggableScroll();

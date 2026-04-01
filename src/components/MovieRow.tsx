@@ -60,7 +60,12 @@ export function MovieRow({ title, movies, isLoading, showDate }: MovieRowProps) 
           ? Array.from({ length: 8 }).map((_, i) => <MovieCardSkeleton key={i} />)
           : movies?.map((movie, i) => (
               <div key={movie.id} className={isDragging ? 'pointer-events-none' : ''} draggable={false}>
-                <MovieCard movie={movie} index={i} showDate={showDate} />
+                <MovieCard 
+                  movie={movie} 
+                  index={i} 
+                  showDate={showDate} 
+                  className="w-[180px] sm:w-[200px] md:w-[220px] lg:w-[240px]"
+                />
               </div>
             ))
         }
